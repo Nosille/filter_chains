@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>filter_chains_erdc</name>
+  <version>1.0.0</version>
+  <description>Simple sensor filter chain nodes. This was extended from the public sensor_filters package.</description>
+
+  <maintainer email="charles.c.ellison@erdc.dren.mil">Charles Ellison</maintainer>
+  <author email="charles.c.ellison@erdc.dren.mil">Charles Ellison</author>
+  <url type="website">http://https://www.erdc.usace.army.mil</url>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>filters</depend>
+  <depend>pluginlib</depend>  
+  <depend>image_transport</depend>
+
+  <depend>tf2</depend>
+  <build_depend>tf2_ros</build_depend>
+  <build_depend>tf2_eigen</build_depend>
+  <build_depend>tf2_sensor_msgs</build_depend>
+  <build_depend>tf2_geometry_msgs</build_depend>
+
+  <depend>filter_msgs_erdc</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+
+</package>
