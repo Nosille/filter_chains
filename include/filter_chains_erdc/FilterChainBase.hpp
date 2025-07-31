@@ -68,8 +68,6 @@ class FilterChainBase
     {
            
       // Configure filter chain
-      RCLCPP_INFO_STREAM(node->get_logger(), "Configuring filter chain of type " << m_dataType <<
-        " from namespace " << node->get_namespace() << "/" << filterChainNamespace);      
       if (!m_filterChain.configure(filterChainNamespace, node))
       {
         RCLCPP_ERROR_STREAM(node->get_logger(), "Configuration of filter chain for "
@@ -174,7 +172,6 @@ class FilterChainBase <filter_msgs_erdc::msg::ImageAndInfo>
 
     virtual bool filter(const filter_msgs_erdc::msg::ImageAndInfo& msgIn, filter_msgs_erdc::msg::ImageAndInfo& msgOut)
     {
-      RCLCPP_INFO_STREAM(this->m_filterChain.get_node()->get_logger(), "Filter");
       if (!this->m_filterChain.update(msgIn, msgOut))
       {
         auto & clk = *m_filterChain.get_node()->get_clock();
