@@ -10,7 +10,7 @@
 
 #include "include_all_msgs.hpp"
 
-namespace filter_chains_erdc
+namespace filter_chains
 {
 
 template<typename T>
@@ -19,41 +19,51 @@ class ChangeHeader : public filters::FilterBase<T>
 
   protected: bool configure() override
   {
-    RCLCPP_INFO(this->logging_interface_->get_logger(), "ChangeHeaderFilter started");
+    RCLCPP_INFO_STREAM(this->logging_interface_->get_logger(), "ChangeHeaderFilter started");
 
     {
       std::string frameIdParam; 
-      if(this->getParam("frame_id_prefix", frameIdParam, ""))
+      if (this->getParam("frame_id_prefix", frameIdParam)
+          && frameIdParam != "")
+      {
+        RCLCPP_INFO_STREAM(this->logging_interface_->get_logger(), "  frame_id_prefix: " << frameIdParam);        
         this->newFrameIdPrefix = frameIdParam;
+      }
 
-      if (this->getParam("frame_id_suffix", frameIdParam, ""))
+      if (this->getParam("frame_id_suffix", frameIdParam)
+          && frameIdParam != "")
+      {
+        RCLCPP_INFO_STREAM(this->logging_interface_->get_logger(), "  frame_id_suffix: " << frameIdParam);        
         this->newFrameIdSuffix = frameIdParam;
+      }
 
-      if (this->getParam("frame_id", frameIdParam, ""))
+      if (this->getParam("frame_id", frameIdParam)
+          && frameIdParam != "")
+      {
+        RCLCPP_INFO_STREAM(this->logging_interface_->get_logger(), "  frame_id: " << frameIdParam);        
         this->newFrameId = frameIdParam;
+      }
     }
 
     {
       double stampParam;
-      if (this->getParam("stamp_relative", stampParam, 0.0))
+      if (this->getParam("stamp_relative", stampParam)
+          && abs(stampParam) >= 0.001)
       {
-        if(stampParam > 0)
-        {
+          RCLCPP_INFO_STREAM(this->logging_interface_->get_logger(), "  stamp_relative: " << stampParam);  
           builtin_interfaces::msg::Duration stampRel;
           stampRel.sec = static_cast<int32_t>(stampParam);
           stampRel.nanosec = static_cast<uint32_t>((stampParam - stampRel.sec) * 1e9);
           this->newStampRel = stampRel;
-        }
       }  
-      if (this->getParam("stamp", stampParam, 0.0))
+      if (this->getParam("stamp", stampParam)
+          && abs(stampParam) >= 0.001)      
       {
-        if(stampParam > 0)
-        {
+          RCLCPP_INFO_STREAM(this->logging_interface_->get_logger(), "  stamp: " << stampParam);  
           builtin_interfaces::msg::Time stamp;
           stamp.sec = static_cast<int32_t>(stampParam);
           stamp.nanosec = static_cast<uint32_t>((stampParam - stamp.sec) * 1e9);
           this->newStampAbs = stamp;
-        }
       }
     }
 
@@ -100,4 +110,4 @@ class ChangeHeader : public filters::FilterBase<T>
 
 }
 
-REGISTER_ALL_MSG_FILTER(filter_chains_erdc::ChangeHeader)
+REGISTER_ALL_MSG_FILTER(filter_chains::ChangeHeader)

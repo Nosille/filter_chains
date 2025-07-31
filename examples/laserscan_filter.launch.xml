@@ -1,7 +1,0 @@
-<launch>
-    <node pkg="filter_chains_erdc" exec="laserscan" output="screen" name="laserscan_filter">
-        <remap from="~input" to="/lidar/cloud0/laserscan" />
-        <remap from="~output" to="/lidar/cloud0/laserscan_filtered" />
-        <rosparam command="load" file="$(dirname)/laserscan_filter.yaml" />
-    </node>
-</launch>

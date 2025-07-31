@@ -1,84 +1,84 @@
 <class_libraries>
-    <library path="erdc_ChangeHeaderFilter">
-        <class name="filter_chains_erdc/ChangeHeader/CompressedImage"
-               type="filter_chains_erdc::ChangeHeader<sensor_msgs::CompressedImage>"
+    <library path="filter_chains_erdc">
+        <class name="filter_chains_erdc/ChangeHeader_CompressedImage"
+               type="filter_chains::ChangeHeader<sensor_msgs::CompressedImage>"
                base_class_type="filters::FilterBase<sensor_msgs::CompressedImage>">
             <description>
                 Change the header of a message.
             </description>
         </class>
-        <class name="filter_chains_erdc/ChangeHeader/Image"
-               type="filter_chains_erdc::ChangeHeader<sensor_msgs::Image>"
+        <class name="filter_chains_erdc/ChangeHeader_Image"
+               type="filter_chains::ChangeHeader<sensor_msgs::Image>"
                base_class_type="filters::FilterBase<sensor_msgs::Image>">
             <description>
                 Change the header of a message.
             </description>
         </class>
-        <class name="filter_chains_erdc/ChangeHeader/Imu"
-               type="filter_chains_erdc::ChangeHeader<sensor_msgs::Imu>"
+        <class name="filter_chains_erdc/ChangeHeader_Imu"
+               type="filter_chains::ChangeHeader<sensor_msgs::Imu>"
                base_class_type="filters::FilterBase<sensor_msgs::Imu>">
             <description>
                 Change the header of a message.
             </description>
         </class>
-        <class name="filter_chains_erdc/ChangeHeader/Joy"
-               type="filter_chains_erdc::ChangeHeader<sensor_msgs::Joy>"
+        <class name="filter_chains_erdc/ChangeHeader_Joy"
+               type="filter_chains::ChangeHeader<sensor_msgs::Joy>"
                base_class_type="filters::FilterBase<sensor_msgs::Joy>">
             <description>
                 Change the header of a message.
             </description>
         </class>
-        <class name="filter_chains_erdc/ChangeHeader/LaserScan"
-               type="filter_chains_erdc::ChangeHeader<sensor_msgs::LaserScan>"
+        <class name="filter_chains_erdc/ChangeHeader_LaserScan"
+               type="filter_chains::ChangeHeader<sensor_msgs::LaserScan>"
                base_class_type="filters::FilterBase<sensor_msgs::LaserScan>">
             <description>
                 Change the header of a message.
             </description>
         </class>
-        <class name="filter_chains_erdc/ChangeHeader/MagneticField"
-               type="filter_chains_erdc::ChangeHeader<sensor_msgs::MagneticField>"
+        <class name="filter_chains_erdc/ChangeHeader_MagneticField"
+               type="filter_chains::ChangeHeader<sensor_msgs::MagneticField>"
                base_class_type="filters::FilterBase<sensor_msgs::MagneticField>">
             <description>
                 Change the header of a message.
             </description>
         </class>
-        <class name="filter_chains_erdc/ChangeHeader/NavSatFix"
-               type="filter_chains_erdc::ChangeHeader<sensor_msgs::NavSatFix>"
+        <class name="filter_chains_erdc/ChangeHeader_NavSatFix"
+               type="filter_chains::ChangeHeader<sensor_msgs::NavSatFix>"
                base_class_type="filters::FilterBase<sensor_msgs::NavSatFix>">
             <description>
                 Change the header of a message.
             </description>
         </class>
-        <class name="filter_chains_erdc/ChangeHeader/PointCloud"
-               type="filter_chains_erdc::ChangeHeader<sensor_msgs::PointCloud>"
+        <class name="filter_chains_erdc/ChangeHeader_PointCloud"
+               type="filter_chains::ChangeHeader<sensor_msgs::PointCloud>"
                base_class_type="filters::FilterBase<sensor_msgs::PointCloud>">
             <description>
                 Change the header of a message.
             </description>
         </class>
-        <class name="filter_chains_erdc/ChangeHeader/PointCloud2"
-               type="filter_chains_erdc::ChangeHeader<sensor_msgs::msg::PointCloud2>"
+        <class name="filter_chains_erdc/ChangeHeader_PointCloud2"
+               type="filter_chains::ChangeHeader<sensor_msgs::msg::PointCloud2>"
                base_class_type="filters::FilterBase<sensor_msgs::msg::PointCloud2>">
             <description>
                 Change the header of a message.
             </description>
         </class>
-        <class name="filter_chains_erdc/ChangeHeader/Range"
-               type="filter_chains_erdc::ChangeHeader<sensor_msgs::Range>"
+        <class name="filter_chains_erdc/ChangeHeader_Range"
+               type="filter_chains::ChangeHeader<sensor_msgs::Range>"
                base_class_type="filters::FilterBase<sensor_msgs::Range>">
             <description>
                 Change the header of a message.
             </description>
         </class>
-        <class name="filter_chains_erdc/ChangeHeader/RelativeHumidity"
-               type="filter_chains_erdc::ChangeHeader<sensor_msgs::RelativeHumidity>"
+        <class name="filter_chains_erdc/ChangeHeader_RelativeHumidity"
+               type="filter_chains::ChangeHeader<sensor_msgs::RelativeHumidity>"
                base_class_type="filters::FilterBase<sensor_msgs::RelativeHumidity>">
             <description>
                 Change the header of a message.
             </description>
         </class>
-        <class name="filter_chains_erdc/ChangeHeader/Temperature"
-               type="filter_chains_erdc::ChangeHeader<sensor_msgs::Temperature>"
+        <class name="filter_chains_erdc/ChangeHeader_Temperature"
+               type="filter_chains::ChangeHeader<sensor_msgs::Temperature>"
                base_class_type="filters::FilterBase<sensor_msgs::Temperature>">
             <description>
                 Change the header of a message.

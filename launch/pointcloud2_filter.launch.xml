@@ -1,0 +1,8 @@
+<launch>
+    <node pkg="filter_chains_erdc" exec="pointcloud2" output="screen"
+          namespace="example" name="pointcloud2_filter">
+        <remap from="input" to="/lidar/lidar0/points" />
+        <remap from="output" to="/lidar/lidar0/points_example" />
+        <param from="$(dirname)/../params/pointcloud2_filter.yaml" />
+    </node>
+</launch>

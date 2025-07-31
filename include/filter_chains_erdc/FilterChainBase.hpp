@@ -68,6 +68,8 @@ class FilterChainBase
     {
            
       // Configure filter chain
+      RCLCPP_INFO_STREAM(node->get_logger(), "Configuring filter chain of type " << m_dataType <<
+        " from namespace " << node->get_namespace() << "/" << filterChainNamespace);      
       if (!m_filterChain.configure(filterChainNamespace, node))
       {
         RCLCPP_ERROR_STREAM(node->get_logger(), "Configuration of filter chain for "
@@ -82,6 +84,8 @@ class FilterChainBase
       rclcpp::QoS qos_from_rmw(rclcpp::QoSInitialization::from_rmw(qos), qos);      
       m_inputSubscriber = node->create_subscription<T>("input", qos_from_rmw, std::bind(&FilterChainBase::subscriberCallback, this, std::placeholders::_1));
       m_outputPublisher = node->create_publisher<T>("output", qos_from_rmw);
+      
+      RCLCPP_INFO_STREAM(node->get_logger(), "Finished Configuring");
     }
 
     virtual void subscriberCallback(const typename T::ConstPtr& msgIn)
@@ -170,6 +174,7 @@ class FilterChainBase <filter_msgs_erdc::msg::ImageAndInfo>
 
     virtual bool filter(const filter_msgs_erdc::msg::ImageAndInfo& msgIn, filter_msgs_erdc::msg::ImageAndInfo& msgOut)
     {
+      RCLCPP_INFO_STREAM(this->m_filterChain.get_node()->get_logger(), "Filter");
       if (!this->m_filterChain.update(msgIn, msgOut))
       {
         auto & clk = *m_filterChain.get_node()->get_clock();

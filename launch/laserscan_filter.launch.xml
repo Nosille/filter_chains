@@ -1,0 +1,8 @@
+<launch>
+    <node pkg="filter_chains_erdc" exec="laserscan" output="screen" 
+          namespace="example" name="laserscan_filter" >
+        <remap from="input" to="/lidar/lidar0/laserscan" />
+        <remap from="output" to="/lidar/ldiar0/laserscan_example" />
+        <param from="$(dirname)/../params/laserscan_filter.yaml" />
+    </node>
+</launch>

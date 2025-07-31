@@ -1,0 +1,32 @@
+/**:
+  ros__parameters:
+    pointcloud2_filter_chain:
+      filter1:      
+      #   name: inner_box
+      #   type: filters_pointcloud2_erdc/BoxFilter
+      #   params:
+      #     frame_id: base_link
+      #     min_x: -5.0
+      #     max_x: 5.0
+      #     min_y: -5.0
+      #     max_y: 5.0
+      #     min_z: -5.0
+      #     max_z: 5.0
+      #     invert: True
+      # filter2:            
+      #   name: outer_box
+      #   type: filters_pointcloud2_erdc/BoxFilter
+      #   params:
+      #     frame_id: ""
+      #     min_x: -10.0
+      #     max_x: 10.0
+      #     min_y: -10.0
+      #     max_y: 10.0
+      #     min_z: -10.0
+      #     max_z: 10.0
+      #     invert: False    
+      # filter3:  
+        name: delay
+        type: filter_chains_erdc/ChangeHeader_PointCloud2
+        params:
+          stamp_relative: -1.00

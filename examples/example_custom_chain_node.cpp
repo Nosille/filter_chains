@@ -12,7 +12,7 @@
 class MyClass : public filter_chains_erdc::FilterChainNode<sensor_msgs::msg::PointCloud2>
 {
   public: MyClass(rclcpp::Node::SharedPtr node) :
-    filter_chains_erdc::FilterChainNode<sensor_msgs::msg::PointCloud2>("sensor_msgs::msg::PointCloud2", "my_filter_chain", node)
+    filter_chains_erdc::FilterChainNode<sensor_msgs::msg::PointCloud2>("sensor_msgs::msg::PointCloud2", node, "my_filter_chain")
   {
     // Constructor of your class
   }
@@ -29,8 +29,11 @@ class MyClass : public filter_chains_erdc::FilterChainNode<sensor_msgs::msg::Poi
 
 int main(int argc, char** argv)
 {
-  ros::init(argc, argv, "my_filter_chain");
-  ros::NodeHandle nh("~");
-  MyClass node(nh);
-  ros::spin();
+  rclcpp::init(argc, argv);
+
+  auto node = rclcpp::Node::make_shared<MyClass>("my_node");
+  rclcpp::spin(node);
+  rclcpp::shutdown();
+  
+  return 0;
 }

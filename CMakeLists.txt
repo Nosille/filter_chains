@@ -13,15 +13,15 @@ endif()
 # find dependencies
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
+find_package(pluginlib REQUIRED)
+find_package(filters CONFIG REQUIRED)
 
-find_package(filters)
-find_package(pluginlib)
-find_package(filter_msgs_erdc)
-find_package(image_transport)
-find_package(tf2)
-find_package(tf2_ros)
-find_package(tf2_sensor_msgs)
-find_package(tf2_geometry_msgs)
+find_package(filter_msgs_erdc REQUIRED)
+find_package(image_transport REQUIRED)
+
+find_package(tf2_ros REQUIRED)
+find_package(tf2_sensor_msgs REQUIRED)
+find_package(tf2_geometry_msgs REQUIRED)
 
 # build
 set(types
@@ -60,7 +60,7 @@ install(DIRECTORY include/${PROJECT_NAME} DESTINATION include/${PROJECT_NAME} )
 ament_export_include_directories(include/${PROJECT_NAME})
 
 # IBuild example filter plugins
-add_library(${PROJECT_NAME}
+add_library(${PROJECT_NAME} SHARED
   src/filters/ChangeHeaderFilter.cpp
 )
 # target_include_directories(${PROJECT_NAME} PUBLIC
@@ -78,13 +78,23 @@ ament_target_dependencies(${PROJECT_NAME}
 # Install
 ##############################################################################
 
+pluginlib_export_plugin_description_file(filters filter_chains_plugins.xml)
+
 install(TARGETS ${PROJECT_NAME}
   EXPORT export_${PROJECT_NAME}
-  ARCHIVE DESTINATION lib
-  LIBRARY DESTINATION lib
-  RUNTIME DESTINATION bin
+  ARCHIVE DESTINATION lib/${PROJECT_NAME}
+  LIBRARY DESTINATION lib/${PROJECT_NAME}
+  RUNTIME DESTINATION bin/${PROJECT_NAME}
 )
 
-pluginlib_export_plugin_description_file(${PROJECT_NAME} plugins.xml)
+### Install Launch, Config, Params, etc. ###
+install(DIRECTORY launch DESTINATION share/${PROJECT_NAME})
+install(DIRECTORY params DESTINATION share/${PROJECT_NAME})
+# install(DIRECTORY config DESTINATION share/${PROJECT_NAME})
+# install(DIRECTORY meshes DESTINATION share/${PROJECT_NAME})
+# install(DIRECTORY urdf DESTINATION share/${PROJECT_NAME})
+
+ament_export_libraries(${PROJECT_NAME})
+ament_export_targets(export_${PROJECT_NAME})
 
 ament_package()

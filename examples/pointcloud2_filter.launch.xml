@@ -1,7 +1,0 @@
-<launch>
-    <node pkg="filter_chains_erdc" exec="pointcloud2" output="screen" name="pointcloud2_filter">
-        <remap from="~input" to="/lidar/cloud0/points" />
-        <remap from="~output" to="/lidar/cloud0/points_filtered" />
-        <rosparam command="load" file="$(dirname)/pointcloud2_filter.yaml" />
-    </node>
-</launch>

@@ -1,0 +1,34 @@
+/**:
+  ros__parameters:
+    laserscan_filter_chain:
+      filter1:    
+        name: inner_box
+        type: laser_filters/LaserScanBoxFilter
+        params:
+          box_frame: base_link
+          max_x: 5.0
+          max_y: 5.0
+          max_z: 5.0
+          min_x: -5.00
+          min_y: -5.00
+          min_z: -5.00
+          invert: false
+      filter2:              
+        name: outer_box
+        type: laser_filters/LaserScanBoxFilter
+        params:
+          box_frame: base_link
+          max_x: 10.0
+          max_y: 10.0
+          max_z: 10.0
+          min_x: -10.00
+          min_y: -10.00
+          min_z: -10.00
+          invert: true
+
+    # This filter will subtract 25 ms from each scan timestamp, e.g. to account for transport delay.
+      # filter3:    
+      #   name: delay
+      #   type: filter_chains_erdc/ChangeHeader/LaserScan
+      #   params:
+      #     stamp_relative: -0.025
